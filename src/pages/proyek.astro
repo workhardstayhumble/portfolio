@@ -1,0 +1,17 @@
+---
+import ProjectList from '../components/ProjectList.astro';
+import { profile } from '../data/profile';
+import { getProjects } from '../data/projects';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const projects = await getProjects();
+const title = `Semua proyek | ${profile.name ?? 'Portofolio'}`;
+---
+
+<SiteLayout title={title} description="Katalog proyek dan teknologi yang digunakan.">
+  <div class="archive-intro">
+    <a class="text-link action-link" href="/#proyek">Kembali ke proyek di beranda</a>
+    <h1 class="display-title">Semua proyek</h1>
+  </div>
+  <ProjectList projects={projects} heading="h2" />
+</SiteLayout>

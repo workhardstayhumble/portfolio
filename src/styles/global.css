@@ -1,1 +1,218 @@
 @import "tailwindcss";
+@import "@fontsource-variable/ibm-plex-sans";
+
+@theme {
+  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-muted: #59564f;
+}
+
+@layer base {
+  :root {
+    --paper: #f7f5ef;
+    --ink: #242522;
+    --accent: #9c3f2c;
+    --accent-active: #702c20;
+    --rule: #cbc6bb;
+    --surface: #efebe1;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  a[href] { cursor: pointer; }
+
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--paper);
+  }
+}
+
+@layer components {
+  .shell {
+    width: min(100% - clamp(2rem, 8vw, 8rem), 76rem);
+    margin-inline: auto;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    text-underline-offset: 0.24em;
+  }
+
+  .text-link:hover, .text-link:active { text-decoration: underline; }
+  .text-link:active { color: var(--accent-active); }
+
+  .action-link {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .action-link:hover { text-decoration-thickness: 2px; }
+
+  .skip-link {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 1rem;
+    z-index: 1;
+    padding: 0.65rem 0.9rem;
+    background: var(--paper);
+    color: var(--accent);
+    transform: translateY(calc(-100% - 1rem));
+  }
+
+  .skip-link:focus { transform: none; }
+
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 2rem;
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .site-name {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .site-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    column-gap: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .intro {
+    display: grid;
+    gap: clamp(1.25rem, 4vw, 3rem);
+    align-items: end;
+    padding-block: clamp(2.4rem, 8vw, 7.5rem);
+  }
+
+  .display-title {
+    color: var(--ink);
+    font-size: clamp(2.55rem, 1.5rem + 5.6vw, 7.5rem);
+    font-weight: 700;
+    line-height: 0.97;
+    letter-spacing: -0.065em;
+  }
+
+  .display-title span { display: block; }
+
+  .intro-note {
+    width: fit-content;
+    max-width: 27ch;
+    padding-left: 1rem;
+    border-left: 2px solid var(--accent);
+    font-size: clamp(1rem, 0.85rem + 0.65vw, 1.35rem);
+  }
+
+  .intro-note .action-link {
+    font-size: 1rem;
+    margin-top: 0.35rem;
+  }
+
+  .page-section {
+    border-top: 1px solid var(--rule);
+    padding-block: clamp(1.65rem, 4.75vw, 4.75rem);
+    scroll-margin-top: 1rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.5rem;
+    padding-bottom: clamp(1rem, 3vw, 2rem);
+  }
+
+  .section-title {
+    font-size: clamp(1.9rem, 1.1rem + 2.25vw, 3.5rem);
+    font-weight: 650;
+    line-height: 1.08;
+    letter-spacing: -0.05em;
+  }
+
+  .archive-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0.5rem;
+    padding: 0.55rem 1rem;
+    background: var(--accent);
+    color: var(--paper);
+    font-weight: 600;
+  }
+
+  .archive-link:hover { text-decoration: underline; }
+  .archive-link:active { background: var(--accent-active); }
+
+  .detail-section {
+    display: grid;
+    gap: 0.8rem 2rem;
+  }
+
+  .detail-content { max-width: 62ch; }
+
+  .experience-list > li + li {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .archive-intro {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    padding-block: clamp(1.5rem, 5vw, 4rem);
+  }
+
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 40rem) {
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      width: auto;
+      gap: 0.25rem 1.25rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .intro {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .detail-section {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
+}

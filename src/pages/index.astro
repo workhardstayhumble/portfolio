@@ -1,13 +1,84 @@
 ---
-import '../styles/global.css';
+import ProjectList from '../components/ProjectList.astro';
+import { profile } from '../data/profile';
+import { getProjects, homeProjectLimit } from '../data/projects';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const projects = await getProjects();
+const showArchive = projects.length > homeProjectLimit;
+const title = profile.name ? `${profile.name} | Portofolio` : 'Portofolio Developer';
 ---
-<html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Portfolio</title>
-  </head>
-  <body>
-    <h1 class="text-4xl font-bold text-blue-600 p-8">Tailwind jalan! 🎉</h1>
-  </body>
-</html>
+
+<SiteLayout title={title} description={profile.intro} home>
+  <section class="intro" aria-labelledby="judul">
+    <h1 id="judul" class="display-title">
+      {profile.name ?? <><span>Portofolio</span><span>{profile.role}</span></>}
+    </h1>
+    <div class="intro-note">
+      {profile.name && <p class="text-sm font-semibold">{profile.role}</p>}
+      <p>{profile.intro}</p>
+      <a class="text-link action-link" href="#proyek">Lihat proyek</a>
+    </div>
+  </section>
+
+  <section id="proyek" class="page-section" aria-labelledby="judul-proyek">
+    <div class="section-header">
+      <h2 id="judul-proyek" class="section-title">Proyek</h2>
+      <p class="text-muted">Proyek pribadi dan teknologi yang digunakan.</p>
+    </div>
+    <ProjectList projects={projects.slice(0, homeProjectLimit)} />
+    {showArchive && (
+      <a class="archive-link" href="/proyek">Lihat proyek lainnya</a>
+    )}
+  </section>
+
+  <section id="pengalaman" class="page-section detail-section" aria-labelledby="judul-pengalaman">
+    <h2 id="judul-pengalaman" class="section-title">Pengalaman</h2>
+    <div class="detail-content">
+      {profile.experience.length > 0 ? (
+        <ul class="experience-list" role="list">
+          {profile.experience.map((item) => (
+            <li>
+              <h3 class="text-xl font-semibold">{item.role}</h3>
+              <p class="text-muted">{item.organization} · {item.period}</p>
+              <p class="mt-2">{item.summary}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="text-muted">Riwayat pengalaman belum dipublikasikan.</p>
+      )}
+      {profile.cv && <a class="text-link action-link" href={profile.cv} download>Unduh CV</a>}
+    </div>
+  </section>
+
+  <section id="tentang" class="page-section detail-section" aria-labelledby="judul-tentang">
+    <h2 id="judul-tentang" class="section-title">Tentang</h2>
+    <div class="detail-content">
+      <p>{profile.about}</p>
+      {profile.expertise.length > 0 && (
+        <div class="mt-5">
+          <h3 class="font-semibold">Keahlian</h3>
+          <ul class="mt-2 list-disc pl-5 text-muted">
+            {profile.expertise.map((skill) => <li>{skill}</li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section id="kontak" class="page-section detail-section" aria-labelledby="judul-kontak">
+    <h2 id="judul-kontak" class="section-title">Kontak</h2>
+    <div class="detail-content">
+      {profile.email || profile.github || profile.linkedin ? (
+        <ul class="flex flex-wrap gap-x-6" role="list">
+          {profile.email && <li><a class="text-link action-link" href={`mailto:${profile.email}`}>Email</a></li>}
+          {profile.github && <li><a class="text-link action-link" href={profile.github}>GitHub</a></li>}
+          {profile.linkedin && <li><a class="text-link action-link" href={profile.linkedin}>LinkedIn</a></li>}
+        </ul>
+      ) : (
+        <p class="text-muted">Informasi kontak belum dipublikasikan.</p>
+      )}
+    </div>
+  </section>
+</SiteLayout>

@@ -1,0 +1,49 @@
+---
+import { profile } from '../data/profile';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+}
+
+const { title, description, home = false } = Astro.props;
+const homeLink = home ? '#atas' : '/';
+const sectionPrefix = home ? '' : '/';
+const sections = [
+  { id: 'proyek', label: 'Proyek' },
+  { id: 'pengalaman', label: 'Pengalaman' },
+  { id: 'tentang', label: 'Tentang' },
+  { id: 'kontak', label: 'Kontak' },
+];
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="data:," />
+    <title>{title}</title>
+  </head>
+  <body id="atas">
+    <a class="skip-link" href="#konten">Langsung ke konten</a>
+    <header class="shell site-header">
+      <a class="site-name text-link" href={homeLink}>{profile.name ?? 'Portofolio'}</a>
+      <nav class="site-nav" aria-label="Navigasi utama">
+        {sections.map(({ id, label }) => (
+          <a class="text-link" href={`${sectionPrefix}#${id}`}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="konten" class="shell" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="shell site-footer">
+      <span>{profile.name ?? 'Portofolio developer'}</span>
+      <a class="text-link" href="#atas">Kembali ke atas</a>
+    </footer>
+  </body>
+</html>

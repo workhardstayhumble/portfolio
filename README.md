@@ -1,43 +1,33 @@
-# Astro Starter Kit: Minimal
+# Portofolio Developer
+
+## Jalankan secara lokal
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev -- --background
+npm run build
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Gunakan `npm run astro -- dev stop` untuk menghentikan server lokal.
 
-## 🚀 Project Structure
+## Isi profil
 
-Inside of your Astro project, you'll see the following folders and files:
+Isi nama, keahlian, pengalaman, dan kontak di `src/data/profile.ts`. Untuk mengaktifkan tautan **Unduh CV**, simpan berkasnya sebagai `public/cv.pdf` dan atur `cv: '/cv.pdf'`.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+## Tambahkan proyek
+
+Simpan gambar proyek di `src/assets/projects/`, lalu tambahkan satu file `.md` per proyek di `src/content/projects/`. Contoh format:
+
+```md
+---
+title: "Nama proyek"
+summary: "Masalah yang diselesaikan proyek ini."
+contribution: "Bagian yang saya kerjakan."
+stack: ["Astro", "Tailwind CSS"]
+publishedAt: 2026-12-09
+visual: "../../assets/projects/nama-proyek.png"
+visualAlt: "Deskripsi singkat isi gambar proyek."
+---
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Gunakan `github` dan `demo` untuk URL repositori dan demo, jika tersedia. Beranda menampilkan maksimal enam proyek terbaru berdasarkan `publishedAt`. Tautan ke katalog `/proyek` muncul saat jumlahnya lebih dari enam.
