@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+// SVGs exported from Figma, stored in src/assets/icons/ with fill="currentColor".
+const icons = import.meta.glob<{ default: (props: Record<string, unknown>) => unknown }>(
+  '../assets/icons/*.svg',
+  { eager: true },
+);
+
+export type IconName = 'arrow-down' | 'arrow-right' | 'arrow-up-right' | 'download';
+
+interface Props extends Omit<HTMLAttributes<'svg'>, 'width' | 'height'> {
+  name: IconName;
+  size?: number;
+  /** Accessible name. Leave empty for decorative icons next to visible text. */
+  label?: string;
+}
+
+const { name, size = 18, label, ...rest } = Astro.props;
+const icon = icons[`../assets/icons/${name}.svg`];
+
+if (!icon) {
+  throw new Error(`Icon "${name}" not found in src/assets/icons/`);
+}
+
+const Svg = icon.default;
+const a11y = label
+  ? { role: 'img', 'aria-label': label }
+  : { 'aria-hidden': 'true', focusable: 'false' };
+---
+
+<Svg width={size} height={size} {...a11y} {...rest} />

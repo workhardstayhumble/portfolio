@@ -1,5 +1,7 @@
 ---
+import Button from '../components/Button.astro';
 import ProjectList from '../components/ProjectList.astro';
+import SectionHeader from '../components/SectionHeader.astro';
 import { profile } from '../data/profile';
 import { getProjects, homeProjectLimit } from '../data/projects';
 import SiteLayout from '../layouts/SiteLayout.astro';
@@ -7,59 +9,61 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 const projects = await getProjects();
 const showArchive = projects.length > homeProjectLimit;
 const title = profile.name ? `${profile.name} | Portofolio` : 'Portofolio Developer';
+const textLink = 'inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4 hover:decoration-2';
 ---
 
 <SiteLayout title={title} description={profile.intro} home>
-  <section class="intro" aria-labelledby="judul">
-    <h1 id="judul" class="display-title">
-      {profile.name ?? <><span>Portofolio</span><span>{profile.role}</span></>}
+  <section class="section-y grid gap-6" aria-labelledby="judul">
+    <h1 id="judul" class="text-h1 text-ink">
+      {profile.name ?? <>Portofolio {profile.role}</>}
     </h1>
-    <div class="intro-note">
-      {profile.name && <p class="text-sm font-semibold">{profile.role}</p>}
-      <p>{profile.intro}</p>
-      <a class="text-link action-link" href="#proyek">Lihat proyek</a>
+    <div class="grid max-w-xl gap-2">
+      {profile.name && <p class="font-semibold">{profile.role}</p>}
+      <p class="text-body-lg text-ink-muted">{profile.intro}</p>
+      <Button href="#proyek" size="lg" icon="arrow-down" class="mt-4 justify-self-start">Lihat proyek</Button>
     </div>
   </section>
 
-  <section id="proyek" class="page-section" aria-labelledby="judul-proyek">
-    <div class="section-header">
-      <h2 id="judul-proyek" class="section-title">Proyek</h2>
-      <p class="text-muted">Proyek pribadi dan teknologi yang digunakan.</p>
-    </div>
+  <section id="proyek" class="section-y grid gap-12 border-t border-border/40" aria-labelledby="judul-proyek">
+    <SectionHeader
+      title="Proyek"
+      titleId="judul-proyek"
+      description="Proyek pribadi dan teknologi yang digunakan."
+    />
     <ProjectList projects={projects.slice(0, homeProjectLimit)} />
     {showArchive && (
-      <a class="archive-link" href="/proyek">Lihat proyek lainnya</a>
+      <Button href="/proyek" class="justify-self-start">Lihat proyek lainnya</Button>
     )}
   </section>
 
-  <section id="pengalaman" class="page-section detail-section" aria-labelledby="judul-pengalaman">
-    <h2 id="judul-pengalaman" class="section-title">Pengalaman</h2>
-    <div class="detail-content">
+  <section id="pengalaman" class="section-y grid gap-8 border-t border-border/40" aria-labelledby="judul-pengalaman">
+    <SectionHeader title="Pengalaman" titleId="judul-pengalaman" />
+    <div class="max-w-2xl">
       {profile.experience.length > 0 ? (
-        <ul class="experience-list" role="list">
+        <ul class="divide-y divide-border/40" role="list">
           {profile.experience.map((item) => (
-            <li>
-              <h3 class="text-xl font-semibold">{item.role}</h3>
-              <p class="text-muted">{item.organization} · {item.period}</p>
+            <li class="py-5">
+              <h3 class="text-h3">{item.role}</h3>
+              <p class="text-ink-muted">{item.organization} · {item.period}</p>
               <p class="mt-2">{item.summary}</p>
             </li>
           ))}
         </ul>
       ) : (
-        <p class="text-muted">Riwayat pengalaman belum dipublikasikan.</p>
+        <p class="text-ink-muted">Riwayat pengalaman belum dipublikasikan.</p>
       )}
-      {profile.cv && <a class="text-link action-link" href={profile.cv} download>Unduh CV</a>}
+      {profile.cv && <a class={textLink} href={profile.cv} download>Unduh CV</a>}
     </div>
   </section>
 
-  <section id="tentang" class="page-section detail-section" aria-labelledby="judul-tentang">
-    <h2 id="judul-tentang" class="section-title">Tentang</h2>
-    <div class="detail-content">
+  <section id="tentang" class="section-y grid gap-8 border-t border-border/40" aria-labelledby="judul-tentang">
+    <SectionHeader title="Tentang" titleId="judul-tentang" />
+    <div class="max-w-2xl">
       <p>{profile.about}</p>
       {profile.expertise.length > 0 && (
         <div class="mt-5">
-          <h3 class="font-semibold">Keahlian</h3>
-          <ul class="mt-2 list-disc pl-5 text-muted">
+          <h3 class="text-h3">Keahlian</h3>
+          <ul class="mt-2 list-disc pl-5 text-ink-muted">
             {profile.expertise.map((skill) => <li>{skill}</li>)}
           </ul>
         </div>
@@ -67,17 +71,17 @@ const title = profile.name ? `${profile.name} | Portofolio` : 'Portofolio Develo
     </div>
   </section>
 
-  <section id="kontak" class="page-section detail-section" aria-labelledby="judul-kontak">
-    <h2 id="judul-kontak" class="section-title">Kontak</h2>
-    <div class="detail-content">
+  <section id="kontak" class="section-y grid gap-8 border-t border-border/40" aria-labelledby="judul-kontak">
+    <SectionHeader title="Kontak" titleId="judul-kontak" />
+    <div class="max-w-2xl">
       {profile.email || profile.github || profile.linkedin ? (
         <ul class="flex flex-wrap gap-x-6" role="list">
-          {profile.email && <li><a class="text-link action-link" href={`mailto:${profile.email}`}>Email</a></li>}
-          {profile.github && <li><a class="text-link action-link" href={profile.github}>GitHub</a></li>}
-          {profile.linkedin && <li><a class="text-link action-link" href={profile.linkedin}>LinkedIn</a></li>}
+          {profile.email && <li><a class={textLink} href={`mailto:${profile.email}`}>Email</a></li>}
+          {profile.github && <li><a class={textLink} href={profile.github}>GitHub</a></li>}
+          {profile.linkedin && <li><a class={textLink} href={profile.linkedin}>LinkedIn</a></li>}
         </ul>
       ) : (
-        <p class="text-muted">Informasi kontak belum dipublikasikan.</p>
+        <p class="text-ink-muted">Informasi kontak belum dipublikasikan.</p>
       )}
     </div>
   </section>

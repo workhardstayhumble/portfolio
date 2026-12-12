@@ -1,0 +1,55 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon, { type IconName } from './Icon.astro';
+
+/*
+ * Variants from Figma:
+ * - primary:   solid accent, radius 8 (Hero "Explore My Work", Projects "View Project")
+ * - secondary: white with border, radius 8 (Hero "Get in Touch")
+ * - ink:       solid ink pill (Nav "Download CV")
+ * - text:      text link with trailing icon (Projects "GitHub Repository")
+ */
+type Variant = 'primary' | 'secondary' | 'ink' | 'text';
+type Size = 'md' | 'lg';
+
+type Props = (HTMLAttributes<'a'> | HTMLAttributes<'button'>) & {
+  variant?: Variant;
+  size?: Size;
+  icon?: IconName;
+  href?: string;
+};
+
+const { variant = 'primary', size = 'md', icon, href, class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const buttonType = href ? undefined : ((rest as HTMLAttributes<'button'>).type ?? 'button');
+
+const variants: Record<Variant, string> = {
+  primary: 'rounded-sm bg-accent-fill text-white hover:bg-accent',
+  secondary: 'rounded-sm border border-border bg-white text-ink hover:bg-surface-1',
+  ink: 'rounded-full bg-ink text-bg hover:bg-ink-muted',
+  text: 'gap-1.5 text-ink underline-offset-4 hover:text-accent hover:underline',
+};
+
+const sizes: Record<Size, string> = {
+  md: 'px-5 py-2.5',
+  lg: 'px-7 py-3.5',
+};
+---
+
+<Tag
+  href={href}
+  type={buttonType}
+  class:list={[
+    'inline-flex min-h-11 items-center justify-center whitespace-nowrap font-sans text-button font-semibold',
+    'transition-colors duration-150 active:translate-y-px',
+    'disabled:pointer-events-none disabled:opacity-50',
+    variant !== 'text' && ['gap-2', sizes[size]],
+    variant === 'primary' && size === 'lg' && 'shadow-sm',
+    variants[variant],
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+  {icon && <Icon name={icon} class="shrink-0" />}
+</Tag>

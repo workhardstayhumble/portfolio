@@ -25,20 +25,22 @@ Untuk detail per section (copy, ukuran, aset), panggil `get_design_context` per 
 
 - Lebar desain 1280 px. Gutter horizontal 32 px.
 - Padding vertikal section: 128 px (atas dan bawah).
-- Max-width konten: **[cek Figma]**.
+- Max-width konten: 1280 px termasuk gutter 32 px, jadi lebar isi 1216 px (node `19:4`). Di kode: utility `container-page`.
 - Desain mobile/tablet: **tidak ada di Figma**. Breakpoint ditentukan saat implementasi dan wajib dicatat di bagian "Keputusan responsif" di bawah.
 
 ### Struktur per section
 
-1. **Nav**: logo teks "Gabriel." di kiri. Di kanan, 4 link teks dan 1 tombol CTA pill dengan ikon. Label link dan CTA: **[cek Figma]**.
+1. **Nav**: logo teks "Gabriel." di kiri. Di kanan, 4 link teks ("Portfolio", "Experience", "About Me & Expertise", "Contact"; Inter Medium 15/24, `ink-muted`, jarak 32 px) dan 1 tombol CTA pill "Download CV" dengan ikon unduh (latar `ink`, teks `bg`). Padding nav 16 × 32.
 2. **Hero**: teks "DEVELOPER" berukuran sangat besar dan pudar di latar. Headline "AI Augmented Software Engineer & Technology Enthusiast.", paragraf intro, dan 2 tombol. Di kanan ada foto profil dengan badge mengambang.
-3. **Selected Projects**: judul "Selected Projects" dan deskripsi singkat. Berisi 4 proyek, salah satunya Aetheris Cloud, Lumina Studio, dan Synthetix AI. Nama proyek keempat: **[cek Figma]**. Posisi mockup dan teks berselang-seling kiri-kanan. Tiap proyek: mockup, label kecil, judul, deskripsi, tag teknologi, tombol "View Project", dan link "GitHub Repository".
+3. **Selected Projects**: judul "Selected Projects" dan deskripsi singkat. Berisi 3 proyek (Aetheris Cloud, Lumina Studio, Synthetix AI), terverifikasi dari struktur node `19:73`. Proyek keempat tidak ada. Posisi mockup dan teks berselang-seling kiri-kanan. Tiap proyek: mockup, label kecil, judul, deskripsi, tag teknologi, tombol "View Project", dan link "GitHub Repository".
 4. **Work Experience**: judul "My Professional Journey". Timeline 3 entri. Kolom kiri: periode, jabatan, perusahaan. Kolom kanan: ringkasan dan daftar poin. Contoh jabatan: "Senior Software Engineer", "Full-Stack Developer", "Software Engineer".
 5. **About Me & Expertise**: kartu dengan ukuran bervariasi. Isi: kartu besar dengan gambar ("Engineering with Editorial Restraint"), kartu "Clarity Over Complexity", kartu pendidikan (B.Sc. in Computer Science), kartu workflow ("Local-First Sync & AI Tooling"), lalu grid 6 kartu keahlian (Frontend Development, Backend Development, Software Engineering, UI/UX Design, AI Assisted Development, Developer Tools).
 6. **Contact**: blok latar biru tua penuh. Judul "Let's Build Something Meaningful Together.", paragraf, dan tombol. Detail lain: **[cek Figma]**.
 7. **Footer**: logo, link navigasi, ikon GitHub dan LinkedIn, link "Back to top" dengan ikon.
 
 ## Color palette
+
+Semua warna di bawah tersedia sebagai token Tailwind di `src/styles/global.css` (mis. `bg-accent-fill`, `text-ink-muted`, `border-border/40`). Palet default Tailwind dimatikan.
 
 | Token (usulan) | Hex | Peran |
 |---|---|---|
@@ -56,7 +58,7 @@ Untuk detail per section (copy, ukuran, aset), panggil `get_design_context` per 
 | `--color-border` | `#c5c5d9` | Border. Dipakai dengan opacity 30%, 40%, 50% |
 | `--color-contact` | `#000964` | Latar section Contact |
 
-Warna lain yang muncul: `#dbdbdb` (latar abu), `#ffffffcc` (putih 80%, misalnya badge di atas foto), `#fcf9f8e6` (latar nav 90%, **[cek Figma]** apakah memakai blur).
+Warna lain yang muncul: `#dbdbdb` (latar abu), `#ffffffcc` (putih 80%, misalnya badge di atas foto), `#fcf9f8e6` (latar nav 90%, memakai `backdrop-blur` 12 px, terverifikasi di node `19:3`). Di kode ditulis dengan modifier opacity, misalnya `bg-bg/90` dan `bg-white/80`.
 
 Pemetaan pasti warna ke tiap elemen: **[cek Figma]** per section.
 
@@ -76,7 +78,7 @@ Tiga font. Semuanya ditentukan oleh Figma, jadi jangan diganti.
 | H1 hero | Space Grotesk Bold | 64 / 68 | -1.92 |
 | H2 section | Space Grotesk Bold | 44 / 50 | -0.88 |
 | H3 judul proyek | Space Grotesk Bold | 28 / 34 | -0.42 |
-| Logo | Space Grotesk Bold | 22 | -0.22 (**[cek Figma]**) |
+| Logo | Space Grotesk Bold | 22 / 28 | -0.55 |
 | Body besar | Inter | 18 / 28 | — |
 | Body | Inter | 16 / 26, 15 / 24 | — |
 | Label mono kecil | JetBrains Mono Medium | 11 / 16 | 0.44 |
@@ -93,23 +95,23 @@ Pemetaan tracking ke peran diambil dari kemunculan bersama di kode Figma. Verifi
 
 ## Radius dan shadow
 
-- Radius: `8px` (kartu kecil, gambar), `12px` (kartu besar), `9999px` (tombol dan tag).
+- Radius: `8px` (kartu kecil, gambar, tombol utama dan outline), `12px` (kartu besar), `9999px` (tag dan CTA nav "Download CV"). Tombol "Explore My Work", "Get in Touch", dan "View Project" memakai 8 px, bukan pill.
 - Shadow:
   - `--shadow-sm: 0 12px 16px #0923630f`
   - `--shadow-md: 0 12px 32px 0 #0923630f`
-- Elemen yang memakai shadow: **[cek Figma]**. Jangan pasang shadow ke semua kartu.
+- Elemen yang memakai shadow: tombol utama Hero memakai `shadow-sm` (node `19:36`). Elemen lain diverifikasi per section. Jangan pasang shadow ke semua kartu.
 
 ## Komponen yang berulang
 
 | Komponen | Dipakai di | Catatan |
 |---|---|---|
-| `Button` (pill) | Nav, Hero, Projects, Contact | Varian solid (`#4054ff`) dan outline/ghost. Detail varian: **[cek Figma]** |
-| `Tag` / chip | Projects, Experience, About | Pill, teks mono 11 |
-| `SectionHeader` | Projects, Experience, About | Label mono kecil, lalu H2, dan opsional deskripsi |
+| `Button` | Nav, Hero, Projects, Contact | Inter Semi Bold 16/24, ikon 18 px, gap 8. Varian: `primary` (latar `accent-fill`, teks putih, radius 8), `secondary` (latar putih, border `border`, radius 8), `ink` (latar `ink`, teks `bg`, pill), `text` (teks `ink`, gap 6, tanpa latar). Ukuran: `md` 10 × 20 (tinggi 44), `lg` 14 × 28 (tinggi 52, `primary` + `shadow-sm`). Hover dan active tidak ada di Figma, jadi memakai token yang ada: `primary` menjadi `accent`, `secondary` menjadi `surface-1`, `ink` menjadi `ink-muted`, `text` diberi underline, dan semua turun 1 px saat ditekan. |
+| `Tag` / chip | Projects, Experience, About | Pill, latar putih, border `border` 40%, padding 6 × 12 (+1 px border, tinggi 30), JetBrains Mono Medium 11/16, `ink-muted` |
+| `SectionHeader` | Projects, Experience, About | Label JetBrains Mono 13/18 warna `accent` (mis. "01 / WORK"), gap 12, H2. Deskripsi opsional Inter 15/24 `ink-muted`, maks 448 px, rata bawah di kanan |
 | `ProjectCard` | Projects | Layout selang-seling, diatur lewat prop |
 | `ExperienceItem` | Experience | Grid dua kolom |
 | `Card` | About | Kartu dengan border dan radius. Ukuran ditentukan grid, bukan varian komponen |
-| `Icon` | Semua | SVG dari Figma, sekitar 31 ikon |
+| `Icon` | Semua | SVG dari Figma di `src/assets/icons/`. `fill` diganti `currentColor` agar ikut warna teks tombol (warnanya di Figma selalu sama dengan teks). Ikon dekoratif memakai `aria-hidden` |
 
 ## Aset visual
 
@@ -126,7 +128,11 @@ Lokasi simpan: gambar raster di `src/assets/` (dioptimalkan dengan `astro:assets
 
 Figma hanya berisi desktop 1280 px. Catat setiap keputusan mobile/tablet di sini saat implementasi.
 
-- _(belum ada)_
+- Container: gutter 20 px di bawah 640 px, 32 px mulai 640 px. Max-width 1280 px.
+- Padding vertikal section (`section-y`): 64 px di bawah 768 px, 96 px di 768–1023 px, 128 px mulai 1024 px.
+- Display, H1, H2, dan H3 memakai ukuran fluid (`clamp`) yang tepat sama dengan Figma di 1280 px, dan mengecil sampai 360 px: display 192 → 64, H1 64 → 40, H2 44 → 32, H3 28 → 24. Line-height dan tracking ditulis relatif (rasio dan `em`) sehingga proporsinya tetap.
+- `SectionHeader`: satu kolom di bawah 1024 px (deskripsi di bawah judul). Mulai 1024 px menjadi dua kolom seperti di Figma. Di 768 px, dua kolom membuat judul terpecah dua baris.
+- Font: hanya subset latin yang dimuat (konten berbahasa Indonesia/Inggris). Inter 400 dan Space Grotesk 700 di-preload. Fallback Arial memakai `size-adjust` buatan Astro agar layout tidak bergeser saat font dimuat.
 
 ## Catatan antislop
 

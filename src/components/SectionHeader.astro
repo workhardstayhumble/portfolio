@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  /** Small mono label above the heading, e.g. "01 / WORK". */
+  label?: string;
+  title: string;
+  /** Used by the section's aria-labelledby. */
+  titleId: string;
+  description?: string;
+}
+
+const { label, title, titleId, description, class: className, ...rest } = Astro.props;
+---
+
+<div
+  class:list={[
+    'flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8',
+    className,
+  ]}
+  {...rest}
+>
+  <div class="flex flex-col gap-3">
+    {label && <p class="font-mono text-label font-medium text-accent">{label}</p>}
+    <h2 id={titleId} class="text-h2 text-ink">{title}</h2>
+  </div>
+  {description && <p class="max-w-md text-body-sm text-ink-muted">{description}</p>}
+</div>

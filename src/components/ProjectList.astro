@@ -13,7 +13,7 @@ const { projects, heading: Heading = 'h3' } = Astro.props;
 {projects.length === 0 ? (
   <div class="project-empty">
     <p class="font-semibold">Belum ada proyek yang dipublikasikan.</p>
-    <p class="text-muted">Proyek akan muncul di sini setelah ditambahkan.</p>
+    <p class="text-ink-muted">Proyek akan muncul di sini setelah ditambahkan.</p>
   </div>
 ) : (
   <ul class="project-list" role="list">
@@ -30,19 +30,19 @@ const { projects, heading: Heading = 'h3' } = Astro.props;
         <div class="project-info">
           <Heading class="project-title">{project.title}</Heading>
           <p>{project.summary}</p>
-          <dl class="project-details text-muted">
+          <dl class="project-details text-ink-muted">
             <div><dt>Kontribusi</dt><dd>{project.contribution}</dd></div>
             <div><dt>Teknologi</dt><dd>{project.stack.join(', ')}</dd></div>
           </dl>
           {(project.github || project.demo) && (
             <div class="flex flex-wrap gap-x-5">
               {project.github && (
-                <a class="text-link action-link" href={project.github} aria-label={`GitHub: ${project.title}`}>
+                <a class="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4 hover:decoration-2" href={project.github} aria-label={`GitHub: ${project.title}`}>
                   GitHub
                 </a>
               )}
               {project.demo && (
-                <a class="text-link action-link" href={project.demo} aria-label={`Demo: ${project.title}`}>
+                <a class="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4 hover:decoration-2" href={project.demo} aria-label={`Demo: ${project.title}`}>
                   Demo
                 </a>
               )}
@@ -59,7 +59,7 @@ const { projects, heading: Heading = 'h3' } = Astro.props;
     display: grid;
     gap: 0.4rem;
     padding-block: clamp(1.75rem, 5vw, 3.25rem);
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid color-mix(in srgb, var(--color-border) 40%, transparent);
   }
 
   .project-row {
@@ -67,7 +67,7 @@ const { projects, heading: Heading = 'h3' } = Astro.props;
     gap: clamp(1.25rem, 4vw, 3.5rem);
     align-items: center;
     padding-block: clamp(1.5rem, 4vw, 2.75rem);
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid color-mix(in srgb, var(--color-border) 40%, transparent);
   }
 
   .project-image {
@@ -75,8 +75,9 @@ const { projects, heading: Heading = 'h3' } = Astro.props;
     height: auto;
     aspect-ratio: 8 / 5;
     object-fit: contain;
-    background: var(--surface);
-    border: 1px solid var(--rule);
+    background: var(--color-surface-1);
+    border: 1px solid color-mix(in srgb, var(--color-border) 40%, transparent);
+    border-radius: var(--radius-sm);
   }
 
   .project-info {
@@ -86,8 +87,9 @@ const { projects, heading: Heading = 'h3' } = Astro.props;
   }
 
   .project-title {
+    font-family: var(--font-display);
     font-size: clamp(1.55rem, 1.1rem + 1.4vw, 2.4rem);
-    font-weight: 650;
+    font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.035em;
   }
@@ -97,7 +99,7 @@ const { projects, heading: Heading = 'h3' } = Astro.props;
   .project-details dt {
     display: inline;
     font-weight: 600;
-    color: var(--ink);
+    color: var(--color-ink);
   }
 
   .project-details dt::after { content: ':'; }

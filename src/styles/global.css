@@ -1,218 +1,171 @@
 @import "tailwindcss";
-@import "@fontsource-variable/ibm-plex-sans";
 
+/*
+ * Design tokens, taken from Figma (docs/DESIGN.md).
+ * Tailwind's default palette, radii, and shadows are reset so only
+ * these values are available as utilities.
+ */
 @theme {
-  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --color-muted: #59564f;
+  --color-*: initial;
+  --color-bg: #fcf9f8;
+  --color-surface-1: #f6f3f2;
+  --color-surface-2: #f0edec;
+  --color-surface-3: #ebe7e7;
+  --color-gray: #dbdbdb;
+  --color-white: #ffffff;
+  --color-ink: #1c1b1b;
+  --color-ink-muted: #444656;
+  --color-accent: #1e35e7;
+  --color-accent-fill: #4054ff;
+  --color-accent-soft: #dfe0ff;
+  --color-accent-softer: #ecebff;
+  --color-accent-muted: #bdc2ff;
+  --color-border: #c5c5d9;
+  --color-contact: #000964;
+
+  /* Type scale: size / line-height / tracking match Figma at 1280 px.
+     Display and heading sizes are fluid down to 360 px (see DESIGN.md). */
+  --text-display: clamp(4rem, 0.869rem + 13.913vw, 12rem);
+  --text-display--line-height: 0.85;
+  --text-display--letter-spacing: -0.04em;
+  --text-h1: clamp(2.5rem, 1.913rem + 2.609vw, 4rem);
+  --text-h1--line-height: 1.0625;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: clamp(2rem, 1.706rem + 1.304vw, 2.75rem);
+  --text-h2--line-height: 1.136;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: clamp(1.5rem, 1.402rem + 0.435vw, 1.75rem);
+  --text-h3--line-height: 1.214;
+  --text-h3--letter-spacing: -0.015em;
+  --text-logo: 1.375rem;
+  --text-logo--line-height: 1.75rem;
+  --text-logo--letter-spacing: -0.025em;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.75rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.625rem;
+  --text-body-sm: 0.9375rem;
+  --text-body-sm--line-height: 1.5rem;
+  --text-button: 1rem;
+  --text-button--line-height: 1.5rem;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.125rem;
+  --text-label--letter-spacing: 0.02em;
+  --text-label-sm: 0.6875rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--letter-spacing: 0.04em;
+
+  --radius-*: initial;
+  --radius-sm: 8px;
+  --radius-lg: 12px;
+
+  --shadow-*: initial;
+  --shadow-sm: 0 12px 16px #0923630f;
+  --shadow-md: 0 12px 32px 0 #0923630f;
+
+  --container-page: 80rem;
+}
+
+/* Font stacks come from the Astro Fonts API (astro.config.mjs). */
+@theme inline {
+  --font-*: initial;
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+/* Page container: max 1280 px with a 32 px gutter, 20 px below 640 px. */
+@utility container-page {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Section vertical padding: 128 px at desktop, reduced on small screens. */
+@utility section-y {
+  padding-block: 4rem;
+
+  @media (width >= 48rem) {
+    padding-block: 6rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-block: 8rem;
+  }
 }
 
 @layer base {
-  :root {
-    --paper: #f7f5ef;
-    --ink: #242522;
-    --accent: #9c3f2c;
-    --accent-active: #702c20;
-    --rule: #cbc6bb;
-    --surface: #efebe1;
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.55;
-    overflow-wrap: anywhere;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    overflow-wrap: break-word;
   }
 
-  a[href] { cursor: pointer; }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+  }
 
-  a:focus-visible {
-    outline: 2px solid var(--accent);
+  a[href],
+  button:not(:disabled),
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--accent);
-    color: var(--paper);
+    background-color: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @layer components {
-  .shell {
-    width: min(100% - clamp(2rem, 8vw, 8rem), 76rem);
-    margin-inline: auto;
-  }
-
-  .text-link {
-    display: inline-flex;
-    align-items: center;
-    min-width: 44px;
-    min-height: 44px;
-    text-underline-offset: 0.24em;
-  }
-
-  .text-link:hover, .text-link:active { text-decoration: underline; }
-  .text-link:active { color: var(--accent-active); }
-
-  .action-link {
-    color: var(--accent);
-    font-weight: 600;
-    text-decoration: underline;
-  }
-
-  .action-link:hover { text-decoration-thickness: 2px; }
-
   .skip-link {
     position: absolute;
     inset-block-start: 0.75rem;
     inset-inline-start: 1rem;
-    z-index: 1;
-    padding: 0.65rem 0.9rem;
-    background: var(--paper);
-    color: var(--accent);
+    z-index: 50;
+    padding: 0.625rem 1rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-ink);
+    color: var(--color-bg);
+    font-weight: 600;
     transform: translateY(calc(-100% - 1rem));
   }
 
-  .skip-link:focus { transform: none; }
-
-  .site-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    column-gap: 2rem;
-    padding-block: 0.6rem;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .site-name {
-    font-weight: 700;
-    letter-spacing: -0.025em;
-  }
-
-  .site-nav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
-    column-gap: 1rem;
-    font-size: 0.9375rem;
-  }
-
-  .intro {
-    display: grid;
-    gap: clamp(1.25rem, 4vw, 3rem);
-    align-items: end;
-    padding-block: clamp(2.4rem, 8vw, 7.5rem);
-  }
-
-  .display-title {
-    color: var(--ink);
-    font-size: clamp(2.55rem, 1.5rem + 5.6vw, 7.5rem);
-    font-weight: 700;
-    line-height: 0.97;
-    letter-spacing: -0.065em;
-  }
-
-  .display-title span { display: block; }
-
-  .intro-note {
-    width: fit-content;
-    max-width: 27ch;
-    padding-left: 1rem;
-    border-left: 2px solid var(--accent);
-    font-size: clamp(1rem, 0.85rem + 0.65vw, 1.35rem);
-  }
-
-  .intro-note .action-link {
-    font-size: 1rem;
-    margin-top: 0.35rem;
-  }
-
-  .page-section {
-    border-top: 1px solid var(--rule);
-    padding-block: clamp(1.65rem, 4.75vw, 4.75rem);
-    scroll-margin-top: 1rem;
-  }
-
-  .section-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.45rem 1.5rem;
-    padding-bottom: clamp(1rem, 3vw, 2rem);
-  }
-
-  .section-title {
-    font-size: clamp(1.9rem, 1.1rem + 2.25vw, 3.5rem);
-    font-weight: 650;
-    line-height: 1.08;
-    letter-spacing: -0.05em;
-  }
-
-  .archive-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin-top: 0.5rem;
-    padding: 0.55rem 1rem;
-    background: var(--accent);
-    color: var(--paper);
-    font-weight: 600;
-  }
-
-  .archive-link:hover { text-decoration: underline; }
-  .archive-link:active { background: var(--accent-active); }
-
-  .detail-section {
-    display: grid;
-    gap: 0.8rem 2rem;
-  }
-
-  .detail-content { max-width: 62ch; }
-
-  .experience-list > li + li {
-    margin-top: 1.25rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
-  }
-
-  .archive-intro {
-    display: grid;
-    justify-items: start;
-    gap: 1rem;
-    padding-block: clamp(1.5rem, 5vw, 4rem);
-  }
-
-  .site-footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.25rem 1.5rem;
-    padding-block: 0.75rem;
-    border-top: 1px solid var(--rule);
-    font-size: 0.9375rem;
-    color: var(--color-muted);
-  }
-
-  @media (min-width: 40rem) {
-    .site-nav {
-      display: flex;
-      flex-wrap: wrap;
-      width: auto;
-      gap: 0.25rem 1.25rem;
-    }
-  }
-
-  @media (min-width: 48rem) {
-    .intro {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    }
-
-    .detail-section {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    }
+  .skip-link:focus {
+    transform: none;
   }
 }
